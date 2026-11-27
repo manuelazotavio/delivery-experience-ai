@@ -1,0 +1,41 @@
+{
+  "base_rate_test": 0.1091,
+  "n_train": 78938,
+  "n_test": 19735,
+  "rule_delivery_gap_only": {
+    "roc_auc": 0.5906,
+    "pr_auc": 0.2755,
+    "brier": null,
+    "precision_at_top10pct": 0.3066,
+    "lift_at_top10pct": 2.81,
+    "recall_at_top10pct": 0.281
+  },
+  "logistic_regression": {
+    "roc_auc": 0.7316,
+    "pr_auc": 0.3719,
+    "brier": 0.0828,
+    "precision_at_top10pct": 0.4085,
+    "lift_at_top10pct": 3.74,
+    "recall_at_top10pct": 0.3744
+  },
+  "gradient_boosting": {
+    "roc_auc": 0.7485,
+    "pr_auc": 0.4156,
+    "brier": 0.0792,
+    "precision_at_top10pct": 0.4531,
+    "lift_at_top10pct": 4.15,
+    "recall_at_top10pct": 0.4152
+  },
+  "permutation_importance_auc_drop": {
+    "n_items": 0.0511,
+    "delivery_gap_days": 0.05,
+    "seller_prior_bad_rate": 0.0225,
+    "category": 0.019,
+    "delivery_days": 0.0147,
+    "carrier_days": 0.0028,
+    "seller_prior_reviews": 0.0026,
+    "n_sellers": 0.0024,
+    "customer_state": 0.002,
+    "promised_days": 0.0019
+  }
+}

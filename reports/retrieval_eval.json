@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "k": 10,
+    "corpus_size": 42479,
+    "mean_base_rate": 0.262,
+    "mean_p@10_bm25": 0.786,
+    "mean_p@10_dense": 0.871,
+    "mean_p@10_hybrid": 0.871
+  },
+  "queries": [
+    {
+      "query": "o produto não chegou e passou do prazo de entrega",
+      "relevance": "pedido entregue depois do prazo",
+      "base_rate": 0.145,
+      "p@10_bm25": 0.7,
+      "p@10_dense": 1.0,
+      "p@10_hybrid": 0.9
+    },
+    {
+      "query": "entrega atrasada, até agora estou esperando",
+      "relevance": "pedido entregue depois do prazo",
+      "base_rate": 0.145,
+      "p@10_bm25": 1.0,
+      "p@10_dense": 1.0,
+      "p@10_hybrid": 0.9
+    },
+    {
+      "query": "chegou muito antes do prazo previsto, entrega super rápida",
+      "relevance": "entregue 7+ dias antes da estimativa e nota >= 4",
+      "base_rate": 0.517,
+      "p@10_bm25": 0.8,
+      "p@10_dense": 1.0,
+      "p@10_hybrid": 0.8
+    },
+    {
+      "query": "comprei dois produtos e só recebi um, pedido veio incompleto",
+      "relevance": "pedido com 2+ itens e nota <= 2",
+      "base_rate": 0.053,
+      "p@10_bm25": 0.9,
+      "p@10_dense": 0.6,
+      "p@10_hybrid": 0.8
+    },
+    {
+      "query": "péssimo, não recomendo essa loja para ninguém",
+      "relevance": "nota 1",
+      "base_rate": 0.207,
+      "p@10_bm25": 0.3,
+      "p@10_dense": 0.7,
+      "p@10_hybrid": 0.8
+    },
+    {
+      "query": "excelente, recomendo, tudo perfeito",
+      "relevance": "nota 5",
+      "base_rate": 0.51,
+      "p@10_bm25": 1.0,
+      "p@10_dense": 1.0,
+      "p@10_hybrid": 1.0
+    },
+    {
+      "query": "produto de qualidade ruim, diferente do anunciado",
+      "relevance": "nota <= 2",
+      "base_rate": 0.258,
+      "p@10_bm25": 0.8,
+      "p@10_dense": 0.8,
+      "p@10_hybrid": 0.9
+    }
+  ]
+}

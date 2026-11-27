@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dxai"
+version = "0.1.0"
+description = "Delivery experience intelligence: order-risk ML, fine-tuned BERTimbau sentiment and evidence-grounded RAG over Brazilian marketplace reviews."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pyarrow>=17",
+  "scikit-learn>=1.5",
+  "torch>=2.4",
+  "transformers>=4.45",
+  "sentence-transformers>=3.0",
+  "rank-bm25>=0.2.2",
+  "langchain-core>=0.3",
+  "langchain-anthropic>=0.3",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.4",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.38"]
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+
+[project.scripts]
+dxai = "dxai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
