@@ -9,7 +9,7 @@ Projeto de ponta a ponta sobre **~99 mil pedidos reais** e **42 mil avaliações
 | Bloco | Técnica | Resultado no teste (pedidos mais recentes) |
 |---|---|---|
 | Risco de avaliação ruim | Gradient boosting em dados operacionais, sem texto | ROC-AUC **0,749**; top 10% de risco concentra **4,15×** a taxa média |
-| Sentimento do texto | TF-IDF + regressão logística × **BERTimbau ajustado** | macro-F1 **0,662** (BERTimbau em treinamento) |
+| Sentimento do texto | TF-IDF + regressão logística × **BERTimbau ajustado** | macro-F1 **0,662** → **0,698**; F1 de reclamações 0,805 → **0,846** |
 | Perguntas sobre as avaliações | **LangChain** + busca híbrida (BM25 + embeddings) + Claude com citações validadas | precisão@10 da busca **0,871** contra 0,262 de acaso |
 
 Todos os números vêm de `reports/*.json`, gerados pelos comandos abaixo.
@@ -55,10 +55,12 @@ Classificação em três classes a partir da nota (1–2 negativo, 3 neutro, 4�
 | Modelo | Treino | Acurácia | macro-F1 | F1 negativo | F1 neutro |
 |---|---|---|---|---|---|
 | TF-IDF (palavras + caracteres) + regressão logística | 29.200 | 0,838 | 0,662 | 0,805 | 0,258 |
-| TF-IDF, mesma amostra do BERTimbau | 12.000 | 0,838 | 0,660 | 0,801 | — |
-| **BERTimbau** (`neuralmind/bert-base-portuguese-cased`) ajustado | 12.000 | em treinamento | — | — | — |
+| TF-IDF, mesma amostra do BERTimbau | 12.000 | 0,838 | 0,660 | 0,801 | 0,258 |
+| **BERTimbau** (`neuralmind/bert-base-portuguese-cased`) ajustado | 12.000 | **0,887** | **0,698** | **0,846** | **0,298** |
 
-O ajuste fino roda em CPU com um laço de treino próprio em PyTorch: perda com peso por classe, warmup linear, corte de gradiente e escolha do melhor checkpoint pelo macro-F1 da validação. A classe neutra é a mais difícil para os dois modelos: nota 3 mistura elogio e reclamação no mesmo texto.
+Com a mesma quantidade de dados, o BERTimbau ganha 3,8 pontos de macro-F1 e 4,5 de F1 na classe negativa, a que mais importa para o atendimento. O TF-IDF treinado com a base inteira (29 mil exemplos) continua abaixo do BERTimbau treinado com 12 mil.
+
+O ajuste fino roda em CPU com um laço de treino próprio em PyTorch: perda com peso por classe, warmup linear, corte de gradiente e escolha do melhor checkpoint pelo macro-F1 da validação (0,706 após a 1ª época, 0,707 após a 2ª). Foram 2 épocas e 3 horas em um notebook sem GPU. A classe neutra é a mais difícil para os dois modelos: nota 3 mistura elogio e reclamação no mesmo texto, e 37% das avaliações neutras do teste foram classificadas como positivas.
 
 ## 3. RAG com evidências: perguntas respondidas com avaliações reais
 
@@ -100,7 +102,7 @@ pip install -e ".[dev,app]"
 dxai prepare            # baixa os CSVs e gera data/processed/orders.parquet
 dxai train-risk
 dxai train-baseline
-dxai finetune           # BERTimbau; ~1h em CPU, bem menos com GPU
+dxai finetune           # BERTimbau; ~3h em CPU de notebook, minutos com GPU
 dxai build-index        # embeddings de 42 mil avaliações
 dxai eval-retrieval
 

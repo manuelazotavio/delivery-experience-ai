@@ -1,0 +1,73 @@
+{
+  "accuracy": 0.8867,
+  "macro_f1": 0.6984,
+  "f1_negativo": 0.8459,
+  "per_class": {
+    "negativo": {
+      "precision": 0.805106826472121,
+      "recall": 0.8910034602076125,
+      "f1-score": 0.8458800985491377,
+      "support": 1734.0
+    },
+    "neutro": {
+      "precision": 0.3559670781893004,
+      "recall": 0.2559171597633136,
+      "f1-score": 0.2977624784853701,
+      "support": 676.0
+    },
+    "positivo": {
+      "precision": 0.9511512134411948,
+      "recall": 0.9518916394208314,
+      "f1-score": 0.9515212823904754,
+      "support": 6423.0
+    },
+    "accuracy": 0.8866749688667497,
+    "macro avg": {
+      "precision": 0.7040750393675387,
+      "recall": 0.6996040864639191,
+      "f1-score": 0.698387953141661,
+      "support": 8833.0
+    },
+    "weighted avg": {
+      "precision": 0.8769311927874357,
+      "recall": 0.8866749688667497,
+      "f1-score": 0.8807499969584895,
+      "support": 8833.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1545,
+      124,
+      65
+    ],
+    [
+      254,
+      173,
+      249
+    ],
+    [
+      120,
+      189,
+      6114
+    ]
+  ],
+  "base_model": "neuralmind/bert-base-portuguese-cased",
+  "n_train": 12000,
+  "n_test": 8833,
+  "epochs": 2,
+  "max_length": 96,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6131,
+      "val_macro_f1": 0.7055
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4611,
+      "val_macro_f1": 0.7071
+    }
+  ],
+  "train_minutes": 186.0
+}
